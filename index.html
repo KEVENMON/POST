@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Sitios Turísticos del Ecuador (POST)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #004d66;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        label {
+            font-weight: bold;
+            color: #00334d;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .grupo {
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            text-align: center;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            background-color: #004d66;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background-color: #007a99;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Registro de Sitios Turísticos del Ecuador (Método POST)</h1>
+
+    <!-- Formulario principal con método POST -->
+    <form action="procesar_registro.php" method="POST" enctype="multipart/form-data">
+
+        <!-- 1. Campo de texto -->
+        <div class="grupo">
+            <label for="nombre">Nombre del sitio turístico:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Mitad del Mundo, Quilotoa, Baños de Agua Santa" required>
+        </div>
+
+        <!-- 2. Área de texto -->
+        <div class="grupo">
+            <label for="descripcion">Descripción del sitio turístico:</label>
+            <textarea id="descripcion" name="descripcion" placeholder="Breve reseña histórica o características del lugar." required></textarea>
+        </div>
+
+        <!-- 3. Lista desplegable -->
+        <div class="grupo">
+            <label for="provincia">Provincia:</label>
+            <select id="provincia" name="provincia" required>
+                <option value="">Seleccione una provincia</option>
+                <option value="Pichincha">Pichincha</option>
+                <option value="Cotopaxi">Cotopaxi</option>
+                <option value="Tungurahua">Tungurahua</option>
+                <option value="Imbabura">Imbabura</option>
+                <option value="Loja">Loja</option>
+                <option value="Guayas">Guayas</option>
+                <option value="Manabí">Manabí</option>
+                <option value="Azuay">Azuay</option>
+            </select>
+        </div>
+
+        <!-- 4. Botones de opción (radio) -->
+        <div class="grupo">
+            <label>Tipo de turismo:</label><br>
+            <input type="radio" id="natural" name="tipo_turismo" value="Natural" required>
+            <label for="natural">Natural</label><br>
+
+            <input type="radio" id="cultural" name="tipo_turismo" value="Cultural">
+            <label for="cultural">Cultural</label><br>
+
+            <input type="radio" id="aventura" name="tipo_turismo" value="Aventura">
+            <label for="aventura">Aventura</label><br>
+
+            <input type="radio" id="gastronomico" name="tipo_turismo" value="Gastronómico">
+            <label for="gastronomico">Gastronómico</label>
+        </div>
+
+        <!-- 5. Casillas de verificación (checkbox) -->
+        <div class="grupo">
+            <label>Servicios disponibles:</label><br>
+            <input type="checkbox" id="guia" name="servicios[]" value="Guía turística">
+            <label for="guia">Guía turística</label><br>
+
+            <input type="checkbox" id="hospedaje" name="servicios[]" value="Hospedaje">
+            <label for="hospedaje">Hospedaje</label><br>
+
+            <input type="checkbox" id="alimentacion" name="servicios[]" value="Alimentación">
+            <label for="alimentacion">Alimentación</label><br>
+
+            <input type="checkbox" id="transporte" name="servicios[]" value="Transporte">
+            <label for="transporte">Transporte</label>
+        </div>
+
+        <!-- 6. Campo de carga de archivo -->
+        <div class="grupo">
+            <label for="imagen">Imagen representativa del sitio turístico:</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*" required>
+        </div>
+
+        <!-- 7. Campo de correo electrónico -->
+        <div class="grupo">
+            <label for="correo">Correo de contacto:</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+        </div>
+
+        <!-- Campo de fecha -->
+        <div class="grupo">
+            <label for="fecha">Fecha de registro:</label>
+            <input type="date" id="fecha" name="fecha" required>
+        </div>
+
+        <!-- Botones -->
+        <div class="botones">
+            <input type="submit" value="Registrar Sitio">
+            <input type="reset" value="Limpiar Formulario">
+        </div>
+
+    </form>
+
+</body>
+</html>
